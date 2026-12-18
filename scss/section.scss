@@ -1,11 +1,17 @@
+@use "variables.scss" as *;
+@use "sass:color" as color;
 section {
 	&.general {
-		background: #63a3a3;
-		border: 3px solid #eeeeee;
+		background: $primary;
+		border: $border-size solid $borders;
 		margin: 1.2% 2%;
 		box-sizing: border-box;
 		width: 96%;
 		overflow: hidden;
+		outline: 1px solid hsla(0, 0%, 100%, 0.3);
+		outline-offset: -3px;
+		box-shadow: 4px 4px 0px color.adjust($background, $lightness: -10%);
+		border-radius: 0rem;
 	}
 
   section > p {
@@ -14,44 +20,40 @@ section {
   &.descripcion > .contenido {
   	margin: 1em auto;
 
-		ul {
-			clear: both;
+	ul {
+		clear: both;
 
-			li {
-				float:left;
-			}
+		li {
+			float:left;
 		}
+	}
   }
 }
 
 .main-derecha, .main-izquierda {
 	width: 50%;
 
-	&.main-derecha{
-		float: right;
-
-		section.general {
-			background: #e8db7d;
-			border-color: #333;
+	section.general {
+			background: $primary;
 
 			a {
-				color: #0099ff;
+				color: $secondary;
 
 				&:hover {
-				  color: #4fb8ff;
+				color: color.adjust($secondary, $lightness: 10%);
 				}
 				&:active {
-				  color: #8cd0ff;
+				color: color.adjust($secondary, $lightness: 20%);
 				}
 
 				&:visited {
-				  color: #d100ff;
+				color: color.adjust($secondary, $lightness: -10%, $saturation: -50%);
 
 					&:hover {
-						color: #de55fc;
+						color: color.adjust($secondary, $lightness: -5%, $saturation: -50%);
 					}
 					&:active {
-						color: #ec96ff;
+						color: color.adjust($secondary, $lightness: 0%, $saturation: -50%);
 					}
 				}
 			}
@@ -66,13 +68,22 @@ section {
 			}
 
 			ul, ol {
-				background: #353535;
+				background: transparent;
 				color: #cccccc;
+				display: flex;
+					flex-wrap: wrap;
+				
+					li {
+						background: color.adjust($primary, $lightness: -20%);
+						min-width: 33.333%;
+					}
 				.null {
 					color: #aaaaaa;
 				}
 			}
 		}
+&.main-derecha {
+	float: right;
 	}
 	&.main-izquierda{
 		float: left;

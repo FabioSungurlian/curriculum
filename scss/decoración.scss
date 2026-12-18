@@ -1,4 +1,9 @@
-
+@use "general.scss";
+@use "section.scss";
+@use "header.scss";
+@use "media.scss";
+@use "variables.scss" as *;
+@use 'sass:color';
 * {
 	margin: 0;
 	padding: 0;
@@ -7,22 +12,22 @@
 }
 
 body {
-	border: 10px;
-	background: #adadad;
+	border: $border-size;
+		background: $background;
 	font: 14px / 1.2 Garamond, Helvetica;
 	width: 100%;
 	height: 100%;
 	margin: 0 40px 0 0;
-	color: #333333;
+	color: #000;
 
 	.row {
 	  display: flex;
 	}
 
 	& > footer {
-		background: #333;
-	  color: #bbbbbb;
-	  border-top: 3px solid #fff;
+		background: $primary;
+			color: #bbbbbb;
+		border-top: 1px solid $borders;
 
 		h4 {
 			text-align: left;
@@ -34,4 +39,4 @@ header::before, section::before, div::before, header::after, section::after, div
 	clear: both;
 }
 
-@import "general.scss", "section.scss", "header.scss", "media.scss";
+

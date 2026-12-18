@@ -1,3 +1,5 @@
+@use 'sass:color';
+@use "variables.scss" as *;
 p, li, label{
 	font-size: 1.25em;
 	font-family: futura, Helvetica;
@@ -12,8 +14,7 @@ form {
 	margin-left: 1em;
 }
 ul, ol {
-	background: #eff7ff;
-	border: 3px solid #333;
+	
 	margin: 0.5em 1em;
 	display: block;
 	text-align: left;
@@ -24,6 +25,7 @@ ul, ol {
 		text-align: left;
 		padding: 0 1em;
 		list-style: none;
+
 	}
 }
 
@@ -37,7 +39,7 @@ strong {
 
 a {
 	&:visited {
-		color: #686638;
+		color: color.adjust($secondary, $lightness:-10%);
 
 		&:hover {
 			color: #444325;

@@ -1,6 +1,8 @@
+@use 'sass:color' as color;
+@use "variables.scss" as *;
 .titulo-dom {
-	background: #ba5114;
-	border-bottom: 3px solid #ffffff;
+	background: color.adjust($primary, $lightness: -10%);
+		border-bottom: 1px solid $borders;
 	padding: 1% 0;
 	width: 100%;
 	text-align: center;
@@ -20,14 +22,13 @@
 		position: relative;
 		top: 0.2em;
 		font-weight: 500;
-		color: #eff7ff;
 	}
   input {
 		width: 40%;
 		margin-top: 1em;
 
 		&[type="text"], &[type="search"] {
-			border: 2px solid #999999;
+			border: $border-size solid $borders;
 
 			&[type="search"] {
 				display: block;
@@ -44,13 +45,15 @@
   h1, h2, h3, h4, h5, h6 {
   	font-family: helvetica, sans-serif;
   	text-align: center;
+	text-shadow: 1px 1px 0px hsla(0,0%,100%,0.2);
 
   	&.null{
-  		border-color: #dddddd;
+		border-color: $borders;
   	}
   }
+
   h2 {
-  	border-bottom: 2px solid #eeeeee;
+	border-bottom: 1px solid $borders;
   	padding: 0.375% 0;
   	margin: 0 auto 0 auto;
   	font-size: 2em;
@@ -58,14 +61,14 @@
   	font-weight: 700;
   }
   h3 {
-  	border-bottom: 2px solid #eeeeee;
+	border-bottom: 1px solid $borders;
   	margin: 8px auto 8px auto;
   	padding: 4px 0 4px 0;
   	font-size: 1.75em;
   	font-weight: 600;
   }
   h4 {
-  	border-bottom: 2px solid #cccccc;
+	border-bottom: 1px solid $borders;
   	margin: 5px auto 5px auto;
   	padding: 6px 0 6px 0;
   	text-align: center;
@@ -77,19 +80,19 @@
   	text-align: center;
   	font-family: Trajan, Helvetica;
   	font-size: 1.1em;
-  	border-bottom: 1px solid hsla(0, 0%, 100%, 0.025);
+	border-bottom: 1px solid $borders;
   }
   section.general > header{
   	margin: 0 auto 10px auto;
-  	background: #33cc88;
+	background: color.adjust($primary, $lightness: 15%);
   }
   section.descripcion-pag {
     background: #eeeeee;
-		border-color: #222;
+		border-color: $borders;
     margin: 1% 1%;
     width: 98%;
 
 		h2 {
-			border-bottom: 2px solid #222;
+			border-bottom: 2px solid $borders;
 		}
   }
